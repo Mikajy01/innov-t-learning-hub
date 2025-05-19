@@ -11,6 +11,7 @@ import Home from "../user/pages/Home";
 import About from "../user/pages/About";
 import FormationDetail from "../user/pages/FormationDetail";
 import Login from "../admin/pages/Login";
+import FormationList from "../user/pages/FormationList";
 
 // Lazy pour admin
 const AdminLayout = lazy(() => import("../admin/components/AdminLayout"));
@@ -33,6 +34,7 @@ const router = createBrowserRouter([
     children: [
       { index: true, element: <Home /> },
       { path: "about", element: <About /> },
+      { path: "formations", element: <FormationList /> },
       { path: "formation/:id", element: <FormationDetail /> },
       { path: "*", element: <NotFound /> },
     ],
