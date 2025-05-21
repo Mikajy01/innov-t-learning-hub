@@ -6,7 +6,7 @@ export const LayoutUser = () => {
   return (
     <div className="flex flex-col min-h-screen">
       <Header />
-      <main className="flex-grow px-[16px] py-2">
+      <main className="flex-grow max-w-7xl mx-auto px-4">
         <Outlet />
       </main>
       <Footer />

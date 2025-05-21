@@ -2,6 +2,8 @@
 import { Users, Clock, Tag, Quote, Rocket } from 'lucide-react';
 import { Link } from 'react-router-dom'
 import illustration from "../../assets/hero-illustration.png";
+import CountUp from 'react-countup';
+
 
 const rankingIcons = ['🥇', '🥈', '🥉'];
 
@@ -23,7 +25,7 @@ const PopularCourses = ({ popularFormations }) => {
           >
             {/* Classement top 3 */}
             {index < 3 && (
-              <h3 className="absolute -top-3 -right-3 z-4">
+              <h3 className="absolute top-0 -right-3 z-4">
                 {rankingIcons[index]}
               </h3>
             )}
@@ -66,6 +68,42 @@ const PopularCourses = ({ popularFormations }) => {
   );
 };
 
+
+const ImpactStats = () => {
+  return (
+    <section className="bg-[var(--text-color)] rounded-2xl py-16 px-6 max-w-6xl mx-auto text-center">
+      <h2 className="text-3xl font-bold mb-10 text-[var(--text-dark)] dark:text-[var(--text-light)]">
+        Nos chiffres clés
+      </h2>
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-[var(--text-secondary)] dark:text-[var(--text-secondary-light-2)]">
+        <div>
+          <p className="font-bold text-[var(--primary)]">
+            <CountUp end={500} duration={2} enableScrollSpy={false} scrollSpyOnce={true}  suffix='+'  style={{ fontSize: "2em" }}/>
+          </p>
+          <p className="text-sm mt-2 text-[var(--text-secondary-dark-2)] dark:text-[var(--text-secondary-light-2)]">Apprenants formés</p>
+        </div>
+        <div>
+          <p className="text-4xl font-bold text-[var(--primary)]">
+            <CountUp style={{ fontSize: "2em" }} end={98} enableScrollSpy={true} scrollSpyOnce={true} duration={2} suffix='%' />
+          </p>
+          <p className="text-sm mt-2 text-[var(--text-secondary-dark-2)] dark:text-[var(--text-secondary-light-2)]">Taux de satisfaction</p>
+        </div>
+        <div>
+          <p className="text-4xl font-bold text-[var(--primary)]">
+            <CountUp style={{ fontSize: "2em" }} end={10} enableScrollSpy={true} scrollSpyOnce={true} duration={4} />
+          </p>
+          <p className="text-sm mt-2 text-[var(--text-secondary-dark-2)] dark:text-[var(--text-secondary-light-2)]">Domaines de formation</p>
+        </div>
+        <div>
+          <p className="text-4xl font-bold text-[var(--primary)]">
+            <CountUp style={{ fontSize: "2em" }} end={20} enableScrollSpy={true} scrollSpyOnce={true} duration={2} suffix='+' />
+          </p>
+          <p className="text-sm mt-2 text-[var(--text-secondary-dark-2)] dark:text-[var(--text-secondary-light-2)]">Formateurs experts</p>
+        </div>
+      </div>
+    </section>
+  );
+};
 
 const Testimonials = ({ temoignages }) => {
   return (
@@ -193,14 +231,14 @@ const Home = () => {
       <>
    <section
   id="hero-section"
-  className="grid md:grid-cols-[1fr_auto] items-center min-h-[50vh] my-4 px-6 max-w-7xl mx-auto"
+  className="grid md:grid-cols-[1fr_auto] items-center min-h-[90vh] my-4 px-6 max-w-7xl mx-auto"
 >
   {/* Texte */}
   <div className="text-section space-y-4 text-center md:text-left">
     <h1 className="text-3xl font-bold capitalize text-[var(--text-color)] dark:text-[var(--text-color)] md:max-w-[50%]">
       Bienvenue sur Innov-T Learning Hub
     </h1>
-    <p className="text-[var(--text-secondary)] max-w-lg mx-auto md:mx-0">
+    <p className="text-[var(--text-secondary)] my-5 max-w-lg mx-auto md:mx-0">
       Des parcours pour progresser dans le développement web, DevOps, cybersécurité, mobile, et bien plus encore.
     </p>
     <Link
@@ -239,7 +277,7 @@ const Home = () => {
 </section>
 
 
-
+      <ImpactStats />
       <PopularCourses popularFormations={popularFormations} />
       <Testimonials temoignages={temoignages} />
       <CallToAction />
