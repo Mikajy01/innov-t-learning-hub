@@ -27,7 +27,7 @@ export const Footer = () => {
         <div className="flex flex-col gap-2">
           <h3 className="font-semibold mb-3 text-[var(--text-color)]">Contact</h3>
           <p className='text-[var(--text-secondary-2)]'>Email : <a href="mailto:innovtmadagascar@gmail.com" className="hover:text-[var(--primary)] transition text-[var(--text-secondary-2)]">innovtmadagascar@gmail.com</a></p>
-          <p className='text-[var(--text-secondary-2)]'>Téléphone : <a href="tel:+261341241312" className="hover:text-[var(--primary)] transition">+261 34 12 413 12</a></p>
+          <p className='text-[var(--text-secondary-2)]'>Téléphone : <a href="tel:+261343413112" className="hover:text-[var(--primary)] transition">+261 34 34 131 12</a></p>
         </div>
 
         {/* Colonne 4 : Réseaux sociaux */}
