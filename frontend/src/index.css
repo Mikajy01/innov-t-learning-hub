@@ -1,68 +1,120 @@
+@import "tailwindcss";
+@config "../tailwind.config.js";
 :root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
+  /* Light mode */
+  --bg-light: #F9FAFB;
+  --bg-dark: #17153B;
+  --text-light: #111827;
+  --text-secondary-light-1: #374151;
+  --text-secondary-dark-1: #D1D5DB;
+  --text-secondary-light-2: #4B5563;
+  --text-secondary-dark-2: #9CA3AF;
+  --text-dark: #F3F4F6;
+  --text-accent: #9A4A00;
+  --primary: #3B82F6;
+  --accent: #D58C00;
 
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
+  --font-outfit: 'Outfit', sans-serif;
+  --font-roboto: 'Roboto', sans-serif;
 
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  /* Font sizes */
+  --fs-h1: 2.25rem;   /* 36px */
+  --fs-h2: 1.875rem;  /* 30px */
+  --fs-h3: 1.5rem;    /* 24px */
+  --fs-h4: 1.25rem;   /* 20px */
+  --fs-h5: 1.125rem;  /* 18px */
+  --fs-h6: 1rem;      /* 16px */
+  --fs-base: 1rem;    /* 16px */
+  --lh-base: 1.5;     /* 24px for base text */
 }
 
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
+
+html {
+  --bg-color: var(--bg-light);
+  --text-color: var(--text-light);
+  --text-color-accent: #FBBF24;
+  --text-secondary-1: var(--text-secondary-light-1);
+  --text-secondary-2: var(--text-secondary-light-2);
 }
-a:hover {
-  color: #535bf2;
+html.dark {
+  --bg-color: var(--bg-dark);
+  --text-color: var(--text-dark);
+  --text-color-accent: #FBBF24;
+  --text-secondary-1: var(--text-secondary-dark-1);
+  --text-secondary-2: var(--text-secondary-dark-2);
 }
 
 body {
-  margin: 0;
-  display: flex;
-  place-items: center;
-  min-width: 320px;
-  min-height: 100vh;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: var(--font-roboto);
+  font-size: var(--fs-base);
+  line-height: var(--lh-base);
+
+}
+
+/* Headings font and size */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-outfit);
+  font-weight: bold;
+  line-height: 1.2;
+  margin-bottom: 0.5em;
+  transition: all 0.3s ease;
 }
 
 h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
+  font-size: var(--fs-h1);
+  letter-spacing: 0.07em;
+}
+h2 {
+  font-size: var(--fs-h2);
+}
+h3 {
+  font-size: var(--fs-h3);
+}
+h4 {
+  font-size: var(--fs-h4);
+}
+h5 {
+  font-size: var(--fs-h5);
+}
+h6 {
+  font-size: var(--fs-h6);
+}
+
+/* Paragraphs and base text */
+p, span, div {
+  font-family: var(--font-roboto);
+  font-size: var(--fs-base);
+  line-height: var(--lh-base);
+}
+
+.lumiere {
+    width: 200px;
+    height: 200px;
+
+    border-radius: 100%;
+    background: #00FFC3;
+    filter: blur(250px);
+    position: fixed;
+}
+
+.domain{
+  position: relative;
+  width: fit-content;
+}
+
+.domain::after {
+  position: absolute;
+  content: "";
+  right: -5px;
+  top: 50%;
+  transform: translate(100%, -50%);
+  width: 100px;
+  height: 1px;
+  background-color: var(--text-secondary-1);
 }
 
 button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
   cursor: pointer;
-  transition: border-color 0.25s;
-}
-button:hover {
-  border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
-}
-
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
-  }
-  a:hover {
-    color: #747bff;
-  }
-  button {
-    background-color: #f9f9f9;
-  }
 }
