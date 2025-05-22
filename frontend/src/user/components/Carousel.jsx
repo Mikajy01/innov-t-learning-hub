@@ -2,9 +2,9 @@ import React, { useCallback, useEffect, useState } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
-import "./carousel.css"; 
+import "./carousel.css";
 
-const Carousel = ({images}) => {
+const Carousel = ({ images }) => {
   const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true });
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [scrollSnaps, setScrollSnaps] = useState([]);
@@ -28,7 +28,7 @@ const Carousel = ({images}) => {
 
   return (
     <>
-    {/* Carrousel d'images */}
+      {/* Carrousel d'images */}
       {images?.length > 0 && (
         <>
           <div className="embla overflow-hidden" ref={emblaRef}>
@@ -46,30 +46,35 @@ const Carousel = ({images}) => {
           </div>
 
           <div className="flex justify-between items-center mt-2">
-            <button onClick={scrollPrev} className="p-2 rounded hover:bg-gray-200 dark:hover:bg-gray-700">
+            <button
+              onClick={scrollPrev}
+              className="p-2 rounded hover:bg-gray-200 dark:hover:bg-gray-700"
+            >
               <ChevronLeft className="w-6 h-6" />
             </button>
-            <button onClick={scrollNext} className="p-2 rounded hover:bg-gray-200 dark:hover:bg-gray-700">
+            <div className="flex justify-center mt-2 space-x-2">
+              {scrollSnaps.map((_, index) => (
+                <button
+                  key={index}
+                  className={`w-3 h-3 rounded-full transition ${
+                    index === selectedIndex
+                      ? "bg-[var(--text-color)]"
+                      : "bg-gray-300 dark:bg-gray-600"
+                  }`}
+                  onClick={() => scrollTo(index)}
+                ></button>
+              ))}
+            </div>
+            <button
+              onClick={scrollNext}
+              className="p-2 rounded hover:bg-gray-200 dark:hover:bg-gray-700"
+            >
               <ChevronRight className="w-6 h-6" />
             </button>
           </div>
-
-          <div className="flex justify-center mt-2 space-x-2">
-            {scrollSnaps.map((_, index) => (
-              <button
-                key={index}
-                className={`w-3 h-3 rounded-full transition ${
-                  index === selectedIndex
-                    ? "bg-[var(--text-color)]"
-                    : "bg-gray-300 dark:bg-gray-600"
-                }`}
-                onClick={() => scrollTo(index)}
-              ></button>
-            ))}
-          </div>
         </>
       )}
-      </>
+    </>
   );
 };
 

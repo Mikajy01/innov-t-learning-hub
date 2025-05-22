@@ -12,11 +12,15 @@ import {
   X,
 } from "lucide-react";
 import { getFormations } from "../services/formationService";
+import { NavLink } from "react-router-dom";
 
 const FormationList = () => {
   const [showFilters, setShowFilters] = useState(false);
   const [formations, setFormations] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [showRegister, setShowRegister] = useState(false);
+
+  
   const domaines = [
     "Développement Web",
     "DevOps",
@@ -52,6 +56,8 @@ const FormationList = () => {
 
   return (
     <div className="flex flex-col md:flex-row gap-6 max-w-7xl mx-auto px-4 py-6">
+      {showRegister && <RegisterFormation onClose={() => setShowRegister(false)}  />}
+
       {/* Barre mobile avec icône filtre et recherche */}
       <div className="flex items-center justify-between w-full md:hidden mb-4">
         <button
@@ -187,7 +193,7 @@ const FormationList = () => {
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {groupe.items.map((formation, index) => (
+              {groupe.items.map((formation) => (
                 <div
                   key={formation.id}
                   className="relative bg-[var(--bg-dark)] dark:bg-[var(--bg-light)] rounded-xl shadow hover:shadow-lg transition"
@@ -250,12 +256,12 @@ const FormationList = () => {
 
                     {/* Boutons */}
                     <div className="flex gap-2 pt-2">
-                      <a
-                        href={`/formations/${formation.id}`}
+                      <NavLink
+                        to={`/formations/${formation.id}`}
                         className="px-4 py-2 rounded bg-[var(--text-secondary-1)] text-[var(--text-dark)] dark:text-[var(--text-light)] hover:bg-[#6d5abf] transition text-sm font-medium"
                       >
                         En savoir plus
-                      </a>
+                      </NavLink>
                       <button className="px-4 py-2 rounded bg-[var(--bg-light)] dark:bg-[var(--bg-dark)] text-[var(--text-color)] hover:bg-[#8b78d0] transition text-sm font-medium">
                         S’inscrire
                       </button>

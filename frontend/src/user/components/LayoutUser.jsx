@@ -3,6 +3,8 @@ import { Footer } from "./Footer";
 import { Outlet } from "react-router-dom";
 import Login from "./login";
 import { useState } from "react";
+import RegisterFormation from "./RegisterFormation";
+import ScrollToTop from "./ScrollToTop";
 
 const defaultUser = {
   name: "Jean Dupont",
@@ -20,7 +22,8 @@ export const LayoutUser = () => {
   return (
     <div className="flex flex-col min-h-screen">
       <Header onLoginClick={() => setShowLogin(true)} user={user} onLogout={()=>{setUser(undefined)}} />
-      <main className="flex-grow max-w-7xl mx-auto px-4">
+      <ScrollToTop/>
+      <main className="flex-grow max-w-7xl mx-auto px-4 mb-8">
         <Outlet />
       </main>
       {showLogin && <Login onClose={() => setShowLogin(false)} onLogin={loggedIn} />}

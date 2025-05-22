@@ -113,9 +113,7 @@ export function makeServer({ environment = "development" } = {}) {
 
       // Endpoint pour une formation individuelle
       this.get("/formations/:id", (schema, request) => {
-        const id = request.params.id;
-        const formations = [
-          ...[
+        const formations = 
             {
               id: "1",
               photoURL: "/images/formations/1.jpg",
@@ -162,11 +160,10 @@ Développeurs ayant déjà des bases en React souhaitant passer à un niveau ava
   "/images/formations/1.jpg",
   "/images/formations/2.jpg"
 ],
-            },
+            }
             // autres objets similaires...
-          ],
-        ];
-        return formations.find((f) => f.id === id) || {};
+        
+        return formations;
       });
     },
   });
