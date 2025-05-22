@@ -1,26 +1,33 @@
-import { Header } from "./Header"
-import { Footer } from "./Footer"
-import { Outlet } from "react-router-dom"
-import Login from "./login"
-import { useState } from "react"
+import { Header } from "./Header";
+import { Footer } from "./Footer";
+import { Outlet } from "react-router-dom";
+import Login from "./login";
+import { useState } from "react";
 
+const defaultUser = {
+  name: "Jean Dupont",
+  email: "jean@example.com",
+  photoURL: "https://i.pravatar.cc/150?u=jean",
+};
 export const LayoutUser = () => {
+  const [user, setUser] = useState(defaultUser);
   const [showLogin, setShowLogin] = useState(false);
+
+  const loggedIn = (user) => {
+    setUser(user);
+    setShowLogin(false);
+  };
   return (
     <div className="flex flex-col min-h-screen">
-      <Header onLoginClick={()=> setShowLogin(true)} />
+      <Header onLoginClick={() => setShowLogin(true)} user={user} onLogout={()=>{setUser(undefined)}} />
       <main className="flex-grow max-w-7xl mx-auto px-4">
         <Outlet />
       </main>
-      {showLogin && <Login onClose={() => setShowLogin(false)} />}
+      {showLogin && <Login onClose={() => setShowLogin(false)} onLogin={loggedIn} />}
       <Footer />
-      <div className="lumiere hidden md:block absolute top-[50%] right-10 transform translate-x-[80%]"></div>
-<div className="lumiere hidden md:block absolute top-0 left-40 transform translate-y-[-50%]"></div>
-<div className="lumiere hidden md:block absolute top-[80%] left-0 transform translate-x-[-70%]"></div>
-
-     
-     
+      <div className="fixed -z-20 top-36 -right-36 size-[20dvw] rounded-full bg-cyan-500 blur-3xl opacity-10"></div>
+      <div className="fixed -z-20 -bottom-36 -left-36 size-[30dvw] rounded-full bg-indigo-500 blur-3xl opacity-15"></div>
     </div>
-  )
-}
-//             
+  );
+};
+//

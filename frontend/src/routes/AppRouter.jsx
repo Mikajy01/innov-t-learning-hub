@@ -9,7 +9,7 @@ import ProtectedRoute from "./ProtectedRoute";
 import { LayoutUser } from "../user/components/LayoutUser";
 import Home from "../user/pages/Home";
 import About from "../user/pages/About";
-import FormationDetail from "../user/pages/FormationDetail";
+import {FormationDetail} from "../user/pages/FormationDetail";
 import Login from "../admin/pages/Login";
 import FormationList from "../user/pages/FormationList";
 
@@ -35,7 +35,7 @@ const router = createBrowserRouter([
       { index: true, element: <Home /> },
       { path: "about", element: <About /> },
       { path: "formations", element: <FormationList /> },
-      { path: "formation/:id", element: <FormationDetail /> },
+      { path: "formations/:id", element: <FormationDetail /> },
       { path: "*", element: <NotFound /> },
     ],
   },

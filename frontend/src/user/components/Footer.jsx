@@ -4,7 +4,7 @@ import logo from '../../assets/logo-light.svg';
 
 export const Footer = () => {
   return (
-    <footer className="bg-[var(--bg-color)] dark:bg-[var(--bg-dark)] text-[var(--text-secondary-dark-1)] dark:text-[var(--text-secondary-light-1)] py-12 px-6">
+    <footer className="bg-[var(--bg-color)] dark:bg-[var(--bg-dark)] rounded-xl text-[var(--text-secondary-dark-1)] dark:text-[var(--text-secondary-light-1)] py-12 px-6">
       <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 mb-8">
         {/* Colonne 1 : Logo + slogan */}
         <div className="flex flex-col items-start gap-4">
