@@ -5,8 +5,6 @@ import illustration from "../../assets/hero-illustration.png";
 import CountUp from 'react-countup';
 
 
-const rankingIcons = ['🥇', '🥈', '🥉'];
-
 const PopularCourses = ({ popularFormations }) => {
   return (
     <section className="py-12 px-4 min-h-50">
@@ -71,35 +69,35 @@ const PopularCourses = ({ popularFormations }) => {
 
 const ImpactStats = () => {
   return (
-    <section className="bg-[var(--text-color)] rounded-2xl py-16 px-6 max-w-6xl mx-auto text-center">
+    <section className="bg-[var(--bg-dark)] dark:bg-[var(--bg-light)] rounded-2xl py-10 px-4 max-w-6xl mx-auto text-center">
       <h2 className="text-3xl font-bold mb-10 text-[var(--text-dark)] dark:text-[var(--text-light)]">
         Nos chiffres clés
       </h2>
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-[var(--text-secondary)] dark:text-[var(--text-secondary-light-2)]">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-[var(--text-secondary)] dark:text-[var(--text-secondary-light-2)]">
         <div>
           <p className="font-bold text-[var(--primary)]">
-            <CountUp end={500} duration={2} enableScrollSpy={true} scrollSpyOnce={true}  suffix='+'  style={{ fontSize: "2em" }}/>
+            <CountUp end={500} duration={2} enableScrollSpy={true} scrollSpyOnce={true}  suffix='+'  style={{ fontSize: "4em" }}/>
           </p>
           <p className="text-sm mt-2 text-[var(--text-secondary-dark-2)] dark:text-[var(--text-secondary-light-2)]">Apprenants formés</p>
         </div>
         <div>
           <p className="text-4xl font-bold text-[var(--primary)]">
-            <CountUp style={{ fontSize: "2em" }} end={98} enableScrollSpy={true} scrollSpyOnce={true} duration={2} suffix='%' />
+            <CountUp style={{ fontSize: "4em" }} end={98} enableScrollSpy={true} scrollSpyOnce={true} duration={2} suffix='%' />
           </p>
           <p className="text-sm mt-2 text-[var(--text-secondary-dark-2)] dark:text-[var(--text-secondary-light-2)]">Taux de satisfaction</p>
         </div>
         <div>
           <p className="text-4xl font-bold text-[var(--primary)]">
-            <CountUp style={{ fontSize: "2em" }} end={10} enableScrollSpy={true} scrollSpyOnce={true} duration={4} />
+            <CountUp style={{ fontSize: "4em" }} end={10} enableScrollSpy={true} scrollSpyOnce={true} duration={4} />
           </p>
           <p className="text-sm mt-2 text-[var(--text-secondary-dark-2)] dark:text-[var(--text-secondary-light-2)]">Domaines de formation</p>
         </div>
-        <div>
+        {/* <div>
           <p className="text-4xl font-bold text-[var(--primary)]">
-            <CountUp style={{ fontSize: "2em" }} end={20} enableScrollSpy={true} scrollSpyOnce={true} duration={2} suffix='+' />
+            <CountUp style={{ fontSize: "4em" }} end={20} enableScrollSpy={true} scrollSpyOnce={true} duration={2} suffix='+' />
           </p>
           <p className="text-sm mt-2 text-[var(--text-secondary-dark-2)] dark:text-[var(--text-secondary-light-2)]">Formateurs experts</p>
-        </div>
+        </div> */}
       </div>
     </section>
   );

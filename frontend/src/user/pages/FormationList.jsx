@@ -1,53 +1,22 @@
-import { useState } from "react";
-import { SlidersHorizontal, Search, Clock, Tag, Users, X } from "lucide-react";
-
-const formations = [
-  {
-    domaine: "Développement Web",
-    items: [
-      {
-        id: "1",
-        titre: "React Avancé",
-        description: "Approfondir vos compétences React.",
-        duree: "6 semaines",
-        type: "En ligne",
-        inscrits: 120,
-      },
-      {
-        id: "2",
-        titre: "Node.js & Express",
-        description: "Créer des APIs robustes avec Node.",
-        duree: "4 semaines",
-        type: "Présentiel",
-        inscrits: 85,
-      },
-      {
-        id: "5",
-        titre: "Node.js & Express",
-        description: "Créer des APIs robustes avec Node.",
-        duree: "4 semaines",
-        type: "Présentiel",
-        inscrits: 85,
-      },
-    ],
-  },
-  {
-    domaine: "DevOps",
-    items: [
-      {
-        id: "3",
-        titre: "CI/CD avec GitHub Actions",
-        description: "Automatiser vos déploiements.",
-        duree: "3 semaines",
-        type: "Hybride",
-        inscrits: 42,
-      },
-    ],
-  },
-];
+import React from "react";
+import { useEffect, useState } from "react";
+import {
+  SlidersHorizontal,
+  Search,
+  Clock,
+  Tag,
+  CalendarDays,
+  BarChart,
+  Wallet,
+  Users,
+  X,
+} from "lucide-react";
+import { getFormations } from "../services/formationService";
 
 const FormationList = () => {
   const [showFilters, setShowFilters] = useState(false);
+  const [formations, setFormations] = useState([]);
+  const [loading, setLoading] = useState(true);
   const domaines = [
     "Développement Web",
     "DevOps",
@@ -55,6 +24,31 @@ const FormationList = () => {
     "Mobile",
     "Design",
   ];
+
+  useEffect(() => {
+    const fetchFormations = async () => {
+      setLoading(true);
+      try {
+        const data = await getFormations();
+        setFormations(data);
+      } catch (error) {
+        console.log(error);
+        // Gérer l'erreur si besoin
+        setFormations([]);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchFormations();
+  }, []);
+
+  if (loading) {
+    return (
+      <div className="flex justify-center items-center min-h-[400px]">
+        <div className="w-12 h-12 border-4 border-[var(--text-secondary-1)] border-t-transparent rounded-full animate-spin" />
+      </div>
+    );
+  }
 
   return (
     <div className="flex flex-col md:flex-row gap-6 max-w-7xl mx-auto px-4 py-6">
@@ -99,16 +93,23 @@ const FormationList = () => {
         {/* Titre pour desktop */}
         <h2 className="hidden md:block text-lg font-semibold mb-4">Filtres</h2>
 
-        <div className="space-y-6">
+        <div className="space-y-6 sticky">
           {/* Domaine - Menu déroulant */}
           <div>
             <label className="block mb-1 font-medium">Domaine</label>
             <select className="w-full p-2 border rounded border-[var(--bg-dark)] dark:border-[var(--bg-light)]">
-                <option  value="all" className="bg-[var(--bg-dark)] dark:bg-[var(--bg-light)] text-[var(--text-dark)] dark:text-[var(--text-light)] transition">
-                  Toutes les domaines
-                </option>
+              <option
+                value="all"
+                className="bg-[var(--bg-dark)] dark:bg-[var(--bg-light)] text-[var(--text-dark)] dark:text-[var(--text-light)] transition"
+              >
+                Toutes les domaines
+              </option>
               {domaines.map((domaine, index) => (
-                <option key={index} value={domaine} className="bg-[var(--bg-dark)] dark:bg-[var(--bg-light)] text-[var(--text-dark)] dark:text-[var(--text-light)] transition">
+                <option
+                  key={index}
+                  value={domaine}
+                  className="bg-[var(--bg-dark)] dark:bg-[var(--bg-light)] text-[var(--text-dark)] dark:text-[var(--text-light)] transition"
+                >
                   {domaine}
                 </option>
               ))}
@@ -137,7 +138,7 @@ const FormationList = () => {
           <div>
             <p className="mb-1 font-medium">Type</p>
             <div className="space-y-1">
-              {["En vague", "En ligne", "Particulier", "Spécial samedi"].map(
+              {["Présentiel", "En ligne", "Particulier", "Spécial samedi"].map(
                 (type) => (
                   <label key={type} className="block mx-4">
                     <input type="checkbox" value={type} className="mr-2" />
@@ -194,37 +195,71 @@ const FormationList = () => {
                   <div
                     className="h-40 bg-cover bg-center rounded-t-xl"
                     style={{
-                      backgroundImage: `url('/images/formations/${formation.id}.jpg')`,
+                      backgroundImage: `url('${formation.photoURL}')`,
                     }}
                   ></div>
 
-                  <div className="p-5 space-y-3">
+                  <div className="p-5 space-y-2">
                     <h3 className="text-xl font-semibold text-[var(--bg-color)]">
                       {formation.titre}
                     </h3>
-                    <p className="text-sm text-[var(--text-secondary-dark-2)] dark:text-[var(--text-secondary-light-2)]">
+
+                    <p className="text-sm text-[var(--text-secondary-dark-2)] dark:text-[var(--text-secondary-light-2)] truncate" title={formation.description}>
                       {formation.description}
                     </p>
 
+                    {/* Durée */}
                     <div className="flex items-center gap-1 text-sm text-[var(--text-secondary-dark-1)] dark:text-[var(--text-secondary-light-1)]">
                       <Clock className="w-4 h-4" /> {formation.duree}
                     </div>
 
+                    {/* Type */}
                     <div className="flex items-center gap-1 text-sm text-[var(--text-secondary-dark-1)] dark:text-[var(--text-secondary-light-1)]">
                       <Tag className="w-4 h-4" /> {formation.type}
                     </div>
 
-                    <div className="flex items-center gap-1 text-sm text-[var(--text-secondary-dark-1)] dark:text-[var(--text-secondary-light-1)]">
+                    {/* Inscrits */}
+                    {/* <div className="flex items-center gap-1 text-sm text-[var(--text-secondary-dark-1)] dark:text-[var(--text-secondary-light-1)]">
                       <Users className="w-4 h-4" /> {formation.inscrits} inscrit
                       {formation.inscrits > 1 ? "s" : ""}
+                    </div> */}
+
+                    {/* Date de début */}
+                    <div className="flex items-center gap-1 text-sm text-[var(--text-secondary-dark-1)] dark:text-[var(--text-secondary-light-1)]">
+                      <CalendarDays className="w-4 h-4" /> Débute le :{" "}
+                      {new Intl.DateTimeFormat("fr-FR", {
+                        day: "numeric",
+                        month: "long",
+                        year: "numeric",
+                      }).format(new Date(formation.dateDebut))}
                     </div>
 
-                    <a
-                      href={`/formations/${formation.id}`}
-                      className="inline-block mt-4 px-4 py-2 rounded bg-[var(--bg-light)] dark:bg-[var(--bg-dark)] text-[var(--text-color)] hover:bg-[#8b78d0] transition text-sm font-medium"
-                    >
-                      En savoir plus
-                    </a>
+                    {/* Niveau */}
+                    <div className="flex items-center gap-1 text-sm text-[var(--text-secondary-dark-1)] dark:text-[var(--text-secondary-light-1)]">
+                      <BarChart className="w-4 h-4" /> {formation.niveau}
+                    </div>
+
+                    {/* Droit d'inscription */}
+                    <div className="flex items-center gap-1 text-sm text-[var(--text-secondary-dark-1)] dark:text-[var(--text-secondary-light-1)]">
+                      <Wallet className="w-4 h-4" />
+                      {new Intl.NumberFormat("fr-FR", {
+                        style: "currency",
+                        currency: "MGA",
+                      }).format(formation.droitInscription)}
+                    </div>
+
+                    {/* Boutons */}
+                    <div className="flex gap-2 pt-2">
+                      <a
+                        href={`/formations/${formation.id}`}
+                        className="px-4 py-2 rounded bg-[var(--text-secondary-1)] text-[var(--text-dark)] dark:text-[var(--text-light)] hover:bg-[#6d5abf] transition text-sm font-medium"
+                      >
+                        En savoir plus
+                      </a>
+                      <button className="px-4 py-2 rounded bg-[var(--bg-light)] dark:bg-[var(--bg-dark)] text-[var(--text-color)] hover:bg-[#8b78d0] transition text-sm font-medium">
+                        S’inscrire
+                      </button>
+                    </div>
                   </div>
                 </div>
               ))}

@@ -3,7 +3,8 @@ import { Link, NavLink } from "react-router-dom";
 import { Sun, Moon } from "lucide-react";
 import logo from "../../assets/logo-light.svg";
 
-export const Header = ({onLoginClick }) => {
+// props attendus
+export const Header = ({ onLoginClick, user, onLogout }) => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [darkMode, setDarkMode] = useState(() => {
     if (typeof window !== "undefined") {
@@ -15,6 +16,16 @@ export const Header = ({onLoginClick }) => {
     }
     return false;
   });
+
+  const [profileMenuOpen, setProfileMenuOpen] = useState(false);
+
+  const toggleProfileMenu = () => {
+    setProfileMenuOpen((prev) => !prev);
+  };
+
+  const closeProfileMenu = () => {
+    setProfileMenuOpen(false);
+  };
 
   useEffect(() => {
     if (darkMode) {
@@ -28,16 +39,10 @@ export const Header = ({onLoginClick }) => {
 
   // Style pour les liens de navigation
   const navLinkClass = ({ isActive }) =>
-    `transition ${
+    `transition text-xl md:text-base ${
       isActive
         ? "text-blue-600 font-semibold"
         : "dark:text-[var(--text-dark)] text-[var(--text-light)] hover:text-blue-600"
-    }`;
-
-  // Style pour le bouton d'inscription
-  const signupLinkClass = ({ isActive }) =>
-    `bg-[var(--primary)] text-white px-4 py-2 rounded hover:bg-blue-700 transition ${
-      isActive ? "ring-2 ring-blue-400" : ""
     }`;
 
   return (
@@ -57,12 +62,47 @@ export const Header = ({onLoginClick }) => {
           <NavLink to="/about" className={navLinkClass}>
             À propos
           </NavLink>
-          <button onClick={onLoginClick } className="bg-[var(--primary)] text-white px-4 py-2 rounded hover:bg-blue-700 transition">
-            
-            Se connecter
-          </button>
         </nav>
         <div className="flex items-center justify-center gap-2">
+          {user ? (
+            <div className="relative">
+              <img
+                src={user.photoURL || "/default-avatar.png"}
+                alt="Avatar"
+                className="w-10 h-10 rounded-full cursor-pointer"
+                onClick={toggleProfileMenu}
+              />
+
+              {profileMenuOpen && (
+                <div className="absolute right-0 mt-2 w-64 bg-white dark:bg-gray-800 shadow-lg rounded-lg z-50">
+                  <div className="p-4 border-b border-gray-200 dark:border-gray-700">
+                    <p className="text-sm font-semibold text-gray-900 dark:text-white">
+                      {user.name}
+                    </p>
+                    <p className="text-xs text-gray-500 dark:text-gray-400">
+                      {user.email}
+                    </p>
+                  </div>
+                  <button
+                    onClick={() => {
+                      onLogout();
+                      closeProfileMenu();
+                    }}
+                    className="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-gray-100 dark:hover:bg-gray-700"
+                  >
+                    Déconnexion
+                  </button>
+                </div>
+              )}
+            </div>
+          ) : (
+            <button
+              onClick={onLoginClick}
+              className="hidden bg-[var(--primary)] text-white px-4 py-2 rounded hover:bg-blue-700 transition md:block"
+            >
+              Se connecter
+            </button>
+          )}
           {/* Theme switcher */}
           <button
             onClick={() => {
@@ -105,13 +145,14 @@ export const Header = ({onLoginClick }) => {
 
       {/* Mobile Menu */}
       <div
-        className={`md:hidden transform-translate-x-full w-auto bg-gradient-to-t from-[var(--bg-color)]/90 backdrop-blur-3xl shadow-[0_0_20px_-19px_rgba(0,100,200,1)] transition-all duration-300 overflow-hidden  ${
+        style={{ opacity: 0.9 }}
+        className={`fixed z-20 w-full flex items-center justify-center md:hidden transform-translate-x-full bg-[var(--bg-color)] backdrop-blur-5xl shadow-[0_0_20px_-19px_rgba(0,100,200,1)] transition-all duration-300 overflow-hidden  ${
           menuOpen
-            ? "max-h-60 py-4 translate-x-0"
-            : "max-h-0 py-0 translate-x-full"
+            ? "h-[calc(100vh-64px)] py-4 translate-x-0"
+            : "h-0 py-0 translate-x-full"
         }`}
       >
-        <nav className="flex flex-col items-center  space-y-4">
+        <nav className="flex flex-col items-center space-y-6">
           <NavLink
             to="/"
             className={navLinkClass}
@@ -133,10 +174,14 @@ export const Header = ({onLoginClick }) => {
           >
             Formations
           </NavLink>
-          <button onClick={onLoginClick } className="bg-[var(--primary)] text-white px-4 py-2 rounded hover:bg-blue-700 transition">
-            
-            Se connecter
-          </button>
+          {!user && (
+            <button
+              onClick={onLoginClick}
+              className="bg-[var(--primary)] text-white px-4 py-2 rounded hover:bg-blue-700 transition"
+            >
+              Se connecter
+            </button>
+          )}
         </nav>
       </div>
     </header>
