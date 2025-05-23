@@ -1,14 +1,14 @@
 import { Link } from 'react-router-dom';
 import { Instagram, Linkedin, Facebook } from 'lucide-react';
-import logo from '../../assets/logo-light.svg';
+import logo from '../../assets/logo-light.png';
 
 export const Footer = () => {
   return (
-    <footer className="bg-[var(--bg-color)] dark:bg-[var(--bg-dark)] rounded-xl text-[var(--text-secondary-dark-1)] dark:text-[var(--text-secondary-light-1)] py-12 px-6">
+    <footer className="bg-[var(--bg-color)] dark:bg-[var(--bg-dark)] rounded-xl text-[var(--text-secondary-dark-1)] dark:text-[var(--text-secondary-light-1)] py-12 px-6 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.1)]">
       <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 mb-8">
         {/* Colonne 1 : Logo + slogan */}
         <div className="flex flex-col items-start gap-4">
-          <img src={logo} alt="Logo Innov-T" className="h-12 w-auto" />
+          <img src={logo} alt="Logo Innov-T" className="h-12 transform scale-[200%] translate-x-3 w-auto invert-0 brightness-0 dark:invert dark:brightness-0" />
           <p className="text-sm max-w-xs text-[var(--text-secondary-1)]">
             Innov-T — Transformez vos compétences avec nos formations certifiantes.
           </p>
@@ -48,7 +48,7 @@ export const Footer = () => {
       </div>
 
       {/* Copyright */}
-      <div className="border-t border-[var(--text-secondary-dark-3)] dark:border-[var(--text-secondary-light-3)] pt-6 text-center text-sm text-[var(--text-secondary-dark-2)] dark:text-[var(--text-secondary-light-2)]">
+      <div className="border-t border-[var(--text-secondary-dark-2)] dark:border-[var(--text-secondary-light-2)] pt-6 text-center text-sm text-[var(--text-color)]">
         &copy; {new Date().getFullYear()} Innov-T. Tous droits réservés.
       </div>
     </footer>

@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import illustration from "../../assets/hero-illustration.png";
 import CountUp from "react-countup";
 import { BounceStagger } from "../components/RevealOnScroll";
+import Button from "../components/Button";
 
 const PopularCourses = ({ popularFormations }) => {
   return (
@@ -19,7 +20,7 @@ const PopularCourses = ({ popularFormations }) => {
         {popularFormations.map((formation, index) => (
           <div
             key={formation.id}
-            className="relative bg-[var(--bg-dark)] dark:bg-[var(--bg-light)] rounded-xl shadow hover:shadow-lg transition "
+            className="flex flex-col relative bg-[var(--bg-dark)] dark:bg-[var(--bg-light)] rounded-xl shadow hover:shadow-lg transition "
           >
             {/* Classement top 3 */}
             {index < 3 && (
@@ -72,8 +73,8 @@ const PopularCourses = ({ popularFormations }) => {
               }}
             ></div>
 
-            <div className="p-5 space-y-3">
-              <h3 className="text-xl font-semibold text-[var(--bg-color)]">
+            <div className="p-5 space-y-3 flex-initial md:flex-1 flex flex-col">
+              <h3 className="flex-1 text-xl font-semibold text-[var(--bg-color)]">
                 {formation.titre}
               </h3>
               <p className="text-sm text-[var(--text-secondary-dark-2)] dark:text-[var(--text-secondary-light-2)]">
@@ -95,7 +96,7 @@ const PopularCourses = ({ popularFormations }) => {
 
               <a
                 href={`/formations/${formation.id}`}
-                className="inline-block mt-4 px-4 py-2 rounded bg-[var(--bg-light)] dark:bg-[var(--bg-dark)] text-[var(--text-color)] hover:bg-[#8b78d0] transition text-sm font-medium"
+                className="inline-block mt-4 px-4 py-2 rounded bg-[var(--bg-light)] dark:bg-[var(--bg-dark)] text-[var(--text-color)] hover:bg-[#8b78d0] transition text-sm font-medium w-fit"
               >
                 En savoir plus
               </a>
@@ -109,13 +110,13 @@ const PopularCourses = ({ popularFormations }) => {
 
 const ImpactStats = () => {
   return (
-    <section className="bg-[var(--bg-dark)] dark:bg-[var(--bg-light)] rounded-2xl py-10 px-4 max-w-6xl mx-auto text-center">
-      <h2 className="text-3xl font-bold mb-10 text-[var(--text-dark)] dark:text-[var(--text-light)]">
+    <section className="border rounded-2xl py-10 px-4 max-w-6xl mx-auto text-center">
+      <h2 className="text-3xl font-bold mb-10 text-[var(--text-color)]">
         Nos chiffres clés
       </h2>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-[var(--text-secondary)] dark:text-[var(--text-secondary-light-2)]">
         <div>
-          <p className="font-bold text-[var(--primary)]">
+          <p className="font-bold text-blue-500 dark:text-[var(--primary)]">
             <CountUp
               end={500}
               duration={2}
@@ -125,12 +126,12 @@ const ImpactStats = () => {
               style={{ fontSize: "4em" }}
             />
           </p>
-          <p className="text-sm mt-2 text-[var(--text-secondary-dark-2)] dark:text-[var(--text-secondary-light-2)]">
+          <p className="text-sm mt-2 text-[var(--text-color)]">
             Apprenants formés
           </p>
         </div>
         <div>
-          <p className="text-4xl font-bold text-[var(--primary)]">
+          <p className="text-4xl font-bold text-blue-500 dark:text-[var(--primary)]">
             <CountUp
               style={{ fontSize: "4em" }}
               end={98}
@@ -140,12 +141,12 @@ const ImpactStats = () => {
               suffix="%"
             />
           </p>
-          <p className="text-sm mt-2 text-[var(--text-secondary-dark-2)] dark:text-[var(--text-secondary-light-2)]">
+          <p className="text-sm mt-2 text-[var(--text-color)]">
             Taux de satisfaction
           </p>
         </div>
         <div>
-          <p className="text-4xl font-bold text-[var(--primary)]">
+          <p className="text-4xl font-bold text-blue-500 dark:text-[var(--primary)]">
             <CountUp
               style={{ fontSize: "4em" }}
               end={10}
@@ -154,7 +155,7 @@ const ImpactStats = () => {
               duration={2}
             />
           </p>
-          <p className="text-sm mt-2 text-[var(--text-secondary-dark-2)] dark:text-[var(--text-secondary-light-2)]">
+          <p className="text-sm mt-2 text-[var(--text-color)]">
             Domaines de formation
           </p>
         </div>
@@ -219,17 +220,18 @@ const CallToAction = () => {
           🚀 Prêt à transformer votre avenir professionnel ?
         </h2>
 
-        <p className="text-lg max-w-2xl mx-auto text-[var(--text-secondary-light-2)] dark:text-[var(--text-secondary-dark-2)]">
+        <p className="text-lg my-4 max-w-2xl mx-auto text-[var(--text-secondary-light-2)] dark:text-[var(--text-secondary-dark-2)]">
           Rejoignez notre communauté d'apprenants et boostez vos compétences
           grâce à des formations certifiantes de qualité.
         </p>
-
-        <Link
-          to="/formations"
-          className="inline-block bg-[var(--primary)] mt-4 text-white font-semibold px-6 py-3 rounded-lg shadow hover:bg-blue-700 transition"
-        >
-          Commencer maintenant
-        </Link>
+        <Button>
+          <Link
+            to="/formations"
+            className="inline-block"
+          >
+            Commencer maintenant
+          </Link>
+        </Button>
       </BounceStagger>
     </section>
   );
@@ -313,25 +315,24 @@ const Home = () => {
 
         <div className="text-section space-y-4 text-center md:text-left">
           <BounceStagger>
-            <h1 className="text-3xl font-bold capitalize text-[var(--text-color)] dark:text-[var(--text-color)] md:max-w-[50%]">
-              Bienvenue sur Innov-T Learning Hub
+            <h1 className="text-[var(--text-color)] dark:text-[var(--text-color)] text-5xl font-extrabold capitalize">
+              Bienvenue sur <br /> Innov-T Learning Hub
             </h1>
             <p className="text-[var(--text-secondary)] my-5 max-w-lg mx-auto md:mx-0">
               Des parcours pour progresser dans le développement web, DevOps,
               cybersécurité, mobile, et bien plus encore.
             </p>
-            <Link
-              to="/formations"
-              className="inline-block bg-[var(--primary)] text-white px-6 py-3 rounded-xl hover:bg-blue-700 transition"
-            >
-              Explorer nos formations
-            </Link>
+            <Button>
+              <Link to="/formations" className="inline-block">
+                Explorer nos formations
+              </Link>
+            </Button>
           </BounceStagger>
         </div>
 
         {/* Image */}
         <div
-          className="illustration-section hidden md:block ml-auto"
+          className="illustration-section hidden md:block ml-auto hideBottom"
           style={{
             animation: "floatUpDown 3s ease-in-out infinite",
           }}
@@ -339,7 +340,7 @@ const Home = () => {
           <img
             src={illustration}
             alt="Illustration apprentissage"
-            className="w-full max-w-md"
+            className="w-full max-w-md transform scale-[150%] "
           />
           <style>
             {`

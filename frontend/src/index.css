@@ -1,45 +1,45 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Michroma&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
 @import "tailwindcss";
 @config "../tailwind.config.js";
 :root {
   /* Light mode */
-  --bg-light: #F9FAFB;
-  --bg-dark: #17153B;
+  --bg-light: #f9fafb;
+  --bg-dark: #461c61;
   --text-light: #111827;
   --text-secondary-light-1: #374151;
-  --text-secondary-dark-1: #D1D5DB;
-  --text-secondary-light-2: #4B5563;
-  --text-secondary-dark-2: #9CA3AF;
-  --text-dark: #F3F4F6;
-  --text-accent: #9A4A00;
-  --primary: #3B82F6;
-  --accent: #D58C00;
+  --text-secondary-dark-1: #d1d5db;
+  --text-secondary-light-2: #4b5563;
+  --text-secondary-dark-2: #9ca3af;
+  --text-dark: #f3f4f6;
+  --text-accent: #9a4a00;
+  --primary: #e3ff00;
+  --accent: #d58c00;
 
-  --font-outfit: 'Outfit', sans-serif;
-  --font-roboto: 'Roboto', sans-serif;
+  --font-outfit: "Michroma", sans-serif;
+  --font-roboto: "Roboto", sans-serif;
 
   /* Font sizes */
-  --fs-h1: 2.25rem;   /* 36px */
-  --fs-h2: 1.875rem;  /* 30px */
-  --fs-h3: 1.5rem;    /* 24px */
-  --fs-h4: 1.25rem;   /* 20px */
-  --fs-h5: 1.125rem;  /* 18px */
-  --fs-h6: 1rem;      /* 16px */
-  --fs-base: 1rem;    /* 16px */
-  --lh-base: 1.5;     /* 24px for base text */
+  --fs-h1: 2.75rem; /* 36px */
+  --fs-h2: 1.875rem; /* 30px */
+  --fs-h3: 1.5rem; /* 24px */
+  --fs-h4: 1.25rem; /* 20px */
+  --fs-h5: 1.125rem; /* 18px */
+  --fs-h6: 1rem; /* 16px */
+  --fs-base: 1rem; /* 16px */
+  --lh-base: 1.5; /* 24px for base text */
 }
-
 
 html {
   --bg-color: var(--bg-light);
   --text-color: var(--text-light);
-  --text-color-accent: #FBBF24;
+  --text-color-accent: #fbbf24;
   --text-secondary-1: var(--text-secondary-light-1);
   --text-secondary-2: var(--text-secondary-light-2);
 }
 html.dark {
   --bg-color: var(--bg-dark);
   --text-color: var(--text-dark);
-  --text-color-accent: #FBBF24;
+  --text-color-accent: #fbbf24;
   --text-secondary-1: var(--text-secondary-dark-1);
   --text-secondary-2: var(--text-secondary-dark-2);
 }
@@ -50,11 +50,15 @@ body {
   font-family: var(--font-roboto);
   font-size: var(--fs-base);
   line-height: var(--lh-base);
-
 }
 
 /* Headings font and size */
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   font-family: var(--font-outfit);
   font-weight: bold;
   line-height: 1.2;
@@ -83,23 +87,25 @@ h6 {
 }
 
 /* Paragraphs and base text */
-p, span, div {
+p,
+span,
+div {
   font-family: var(--font-roboto);
   font-size: var(--fs-base);
   line-height: var(--lh-base);
 }
 
 .lumiere {
-    width: 200px;
-    height: 200px;
+  width: 200px;
+  height: 200px;
 
-    border-radius: 100%;
-    background: #00FFC3;
-    filter: blur(250px);
-    position: fixed;
+  border-radius: 100%;
+  background: #00ffc3;
+  filter: blur(250px);
+  position: fixed;
 }
 
-.domain{
+.domain {
   position: relative;
   width: fit-content;
 }
@@ -119,3 +125,18 @@ button {
   cursor: pointer;
 }
 
+.hideBottom {
+  position: relative;
+}
+
+.hideBottom::after {
+  content: "";
+  position: absolute;
+  z-index: 999;
+  top: 0;
+  transform: scale(2) translateX(50%);
+  width: 50%;
+  height: 100%;
+  border-bottom: solid 30px rgba(251, 255, 0, 0.655);
+   border-radius: 50%;
+}

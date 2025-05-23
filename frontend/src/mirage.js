@@ -7,7 +7,11 @@ export function makeServer({ environment = "development" } = {}) {
     routes() {
       this.namespace = "api";
 
-      this.get("/formations", () => {
+      this.get("/formations", (schema, request) => {
+        const domaines = request.queryParams.domaines?.split(",") || [];
+        const niveau = request.queryParams.niveau;
+        const types = request.queryParams.types?.split(",") || [];
+        const upcoming = request.queryParams.upcoming === "true";
         return [
           {
         domaine: "Développement Web",
