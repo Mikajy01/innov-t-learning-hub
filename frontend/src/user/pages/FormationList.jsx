@@ -15,14 +15,14 @@ import { getFormations } from "../services/formationService";
 import { NavLink } from "react-router-dom";
 import Loading from "../components/Loading";
 import Button from "../components/Button";
-
-
+import RegisterFormation from "../components/RegisterFormation";
 
 const FormationList = () => {
   const [showFilters, setShowFilters] = useState(false);
   const [formations, setFormations] = useState([]);
   const [loading, setLoading] = useState(true);
   const [showRegister, setShowRegister] = useState(false);
+  const [q, setQ] = useState("");
 
   const domaines = [
     "Développement Web",
@@ -33,7 +33,7 @@ const FormationList = () => {
   ];
 
   // États pour les filtres
-  const [domaineFilter, setDomaineFilter] = useState("All");
+  const [domaineFilter, setDomaineFilter] = useState("all");
   const [niveau, setNiveau] = useState("");
   const [upcoming, setUpcoming] = useState(false);
   const [types, setTypes] = useState([]);
@@ -42,7 +42,7 @@ const FormationList = () => {
     const fetchFormations = async () => {
       setLoading(true);
       try {
-        const filters = { domaineFilter, niveau, upcoming, types };
+        const filters = { domaineFilter, niveau, upcoming, types, q };
         const data = await getFormations(filters);
         setFormations(data);
       } catch (error) {
@@ -54,7 +54,7 @@ const FormationList = () => {
     };
 
     fetchFormations();
-  }, [domaineFilter, niveau, upcoming, types]); // les dépendances
+  }, [domaineFilter, niveau, upcoming, types, q]); // les dépendances
 
   const handleCheckboxChange = (event) => {
     const { value, checked } = event.target;
@@ -86,16 +86,22 @@ const FormationList = () => {
           <input
             type="text"
             placeholder="Rechercher..."
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
             className="border px-3 py-2 rounded-md text-sm w-40 shadow-sm border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
           />
-          <Button className="p-2">
+          <Button className="p-2" onClick={() => setQ((prev) => prev)}>
             <Search className="w-4 h-5" />
           </Button>
         </div>
       </div>
       {/* Barre de filtre latérale */}
       {showFilters && (
-        <div className="fixed inset-0 z-19" style={{backgroundColor:'rgba(0, 0, 0, 0.5'}} onClick={()=>setShowFilters(false)}></div>
+        <div
+          className="fixed inset-0 z-19"
+          style={{ backgroundColor: "rgba(0, 0, 0, 0.5)" }}
+          onClick={() => setShowFilters(false)}
+        ></div>
       )}
       <aside
         className={`fixed left-0 z-20 rounded-xl h-auto w-3/4 max-w-sm transform bg-[var(--bg-light)] dark:bg-[var(--bg-dark)] shadow-lg p-6 transition-transform duration-300 rounded-r-lg md:relative md:top-auto md:left-auto md:h-auto md:w-1/4 md:max-w-none md:translate-x-0 ${
@@ -205,11 +211,15 @@ const FormationList = () => {
                 À venir
               </span>
               <label className="relative inline-flex items-center cursor-pointer">
-                <input type="checkbox" className="sr-only peer" onChange={(e)=>{
-                  const avenir=e.target.checked;
-                  console.log(avenir)
-                  setUpcoming(avenir)
-                }} />
+                <input
+                  type="checkbox"
+                  className="sr-only peer"
+                  onChange={(e) => {
+                    const avenir = e.target.checked;
+                    console.log(avenir);
+                    setUpcoming(avenir);
+                  }}
+                />
                 <div className="w-11 h-6 bg-gray-300 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-blue-600 dark:peer-checked:bg-blue-600" />
               </label>
             </div>
@@ -226,9 +236,14 @@ const FormationList = () => {
             <input
               type="text"
               placeholder="Rechercher une formation..."
+              value={q}
+              onChange={(e) => setQ(e.target.value)}
               className="border px-3 py-2 rounded-md text-sm shadow-sm border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
             />
-            <Button className="flex items-center gap-2">
+            <Button
+              className="flex items-center gap-2"
+              onClick={() => setQ((prev) => prev)}
+            >
               <Search className="w-5 h-5" />
               <span className="hidden md:inline">Rechercher</span>
             </Button>

@@ -1,5 +1,6 @@
 import { Lightbulb, Users, CheckCircle } from "lucide-react";
 import { Link } from "react-router-dom";
+import Button from "../components/Button";
 
 const About = () => {
   return (
@@ -52,12 +53,14 @@ const About = () => {
       <section className="text-center space-y-4">
         <h2 className="text-2xl font-bold text-[var(--text-color)]">Envie de rejoindre l'aventure ?</h2>
         <p className="text-[var(--text-secondary-light-1)] dark:text-[var(--text-secondary-dark-1)]">Découvrez nos formations et donnez un nouvel élan à votre carrière.</p>
+        <Button>
+
         <Link
           to="/formations"
-          className="bg-[var(--primary)] text-white px-6 py-3 rounded-lg font-medium hover:bg-blue-700 transition"
         >
           Explorer nos formations
         </Link>
+        </Button>
       </section>
     </div>
   );

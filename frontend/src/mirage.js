@@ -8,11 +8,13 @@ export function makeServer({ environment = "development" } = {}) {
       this.namespace = "api";
 
       this.get("/formations", (schema, request) => {
-        const domaines = request.queryParams.domaines?.split(",") || [];
+        const domaineParam = request.queryParams.domaines;
         const niveau = request.queryParams.niveau;
         const types = request.queryParams.types?.split(",") || [];
         const upcoming = request.queryParams.upcoming === "true";
-        return [
+        const q = (request.queryParams.q || "").toLowerCase();
+
+        const data = [
           {
         domaine: "Développement Web",
         items: [
@@ -113,6 +115,31 @@ export function makeServer({ environment = "development" } = {}) {
         ],
           },
         ];
+
+        const result = data
+          .filter((group) => {
+            if (!domaineParam) return true;
+            return group.domaine === domaineParam;
+          })
+          .map((group) => {
+            const items = group.items.filter((item) => {
+              if (niveau && item.niveau !== niveau) return false;
+              if (types.length && !types.includes(item.type)) return false;
+              if (upcoming) {
+                const today = new Date();
+                if (new Date(item.dateDebut) < today) return false;
+              }
+              if (q) {
+                const text = `${item.titre} ${item.description}`.toLowerCase();
+                if (!text.includes(q)) return false;
+              }
+              return true;
+            });
+            return items.length ? { domaine: group.domaine, items } : null;
+          })
+          .filter(Boolean);
+
+        return result;
       });
 
       // Endpoint pour une formation individuelle
@@ -127,7 +154,7 @@ export function makeServer({ environment = "development" } = {}) {
               type: "En ligne",
               inscrits: 120,
               dateDebut: "2024-07-01",
-              droitInscription: 150,
+              droitInscription: 150000,
               niveau: "Avancé",
               details: `
 ## Objectifs de la formation

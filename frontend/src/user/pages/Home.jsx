@@ -94,12 +94,12 @@ const PopularCourses = ({ popularFormations }) => {
                 {formation.inscrits > 1 ? "s" : ""}
               </div>
 
-              <a
-                href={`/formations/${formation.id}`}
+              <Link
+                to={`/formations/${formation.id}`}
                 className="inline-block mt-4 px-4 py-2 rounded bg-[var(--bg-light)] dark:bg-[var(--bg-dark)] text-[var(--text-color)] hover:bg-[#8b78d0] transition text-sm font-medium w-fit"
               >
                 En savoir plus
-              </a>
+              </Link>
             </div>
           </div>
         ))}
