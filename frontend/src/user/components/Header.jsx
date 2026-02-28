@@ -1,7 +1,9 @@
 import { useState, useEffect } from "react";
+import React from "react";
 import { Link, NavLink } from "react-router-dom";
 import { Sun, Moon } from "lucide-react";
-import logo from "../../assets/logo-light.svg";
+import logo from "../../assets/logo-light.png";
+import Button from "./Button";
 
 // props attendus
 export const Header = ({ onLoginClick, user, onLogout }) => {
@@ -39,17 +41,17 @@ export const Header = ({ onLoginClick, user, onLogout }) => {
 
   // Style pour les liens de navigation
   const navLinkClass = ({ isActive }) =>
-    `transition text-xl md:text-base ${
+    `transition text-2xl text-bold md:text-base ${
       isActive
-        ? "text-blue-600 font-semibold"
+        ? "text-blue-500 dark:text-[var(--primary)] font-semibold"
         : "dark:text-[var(--text-dark)] text-[var(--text-light)] hover:text-blue-600"
     }`;
 
   return (
-    <header className="sticky w-full top-0 left-0 z-30 bg-gradient-to-t from-[var(--bg-color)]/90 backdrop-blur-xl transition-all duration-300 shadow-[0_0_20px_-19px_rgba(0,100,200,1)]">
+    <header className="sticky w-full top-0 left-0 z-30 bg-gradient-to-t from-[var(--bg-color)]/90 backdrop-blur-xl transition-all duration-300 shadow-[0_4px_6px_-1px_rgba(0,0,0,0.1)]">
       <div className="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
         <Link to="/">
-          <img src={logo} alt="Logo" className="h-10 w-auto cursor-pointer" />
+          <img src={logo} alt="Logo" className="h-10 transform scale-[200%] w-auto cursor-pointer invert-0 brightness-0 dark:invert dark:brightness-0" />
         </Link>
         {/* Desktop Menu */}
         <nav className="hidden md:flex space-x-8 items-center">
@@ -96,12 +98,12 @@ export const Header = ({ onLoginClick, user, onLogout }) => {
               )}
             </div>
           ) : (
-            <button
+            <Button
               onClick={onLoginClick}
-              className="hidden bg-[var(--primary)] text-white px-4 py-2 rounded hover:bg-blue-700 transition md:block"
+              className="hidden md:block"
             >
               Se connecter
-            </button>
+            </Button>
           )}
           {/* Theme switcher */}
           <button
@@ -175,12 +177,12 @@ export const Header = ({ onLoginClick, user, onLogout }) => {
             Formations
           </NavLink>
           {!user && (
-            <button
+            <Button
               onClick={onLoginClick}
-              className="bg-[var(--primary)] text-white px-4 py-2 rounded hover:bg-blue-700 transition"
+              className=" px-4 py-2"
             >
               Se connecter
-            </button>
+            </Button>
           )}
         </nav>
       </div>

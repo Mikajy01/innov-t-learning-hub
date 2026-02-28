@@ -7,8 +7,14 @@ export function makeServer({ environment = "development" } = {}) {
     routes() {
       this.namespace = "api";
 
-      this.get("/formations", () => {
-        return [
+      this.get("/formations", (schema, request) => {
+        const domaineParam = request.queryParams.domaines;
+        const niveau = request.queryParams.niveau;
+        const types = request.queryParams.types?.split(",") || [];
+        const upcoming = request.queryParams.upcoming === "true";
+        const q = (request.queryParams.q || "").toLowerCase();
+
+        const data = [
           {
         domaine: "Développement Web",
         items: [
@@ -109,13 +115,36 @@ export function makeServer({ environment = "development" } = {}) {
         ],
           },
         ];
+
+        const result = data
+          .filter((group) => {
+            if (!domaineParam) return true;
+            return group.domaine === domaineParam;
+          })
+          .map((group) => {
+            const items = group.items.filter((item) => {
+              if (niveau && item.niveau !== niveau) return false;
+              if (types.length && !types.includes(item.type)) return false;
+              if (upcoming) {
+                const today = new Date();
+                if (new Date(item.dateDebut) < today) return false;
+              }
+              if (q) {
+                const text = `${item.titre} ${item.description}`.toLowerCase();
+                if (!text.includes(q)) return false;
+              }
+              return true;
+            });
+            return items.length ? { domaine: group.domaine, items } : null;
+          })
+          .filter(Boolean);
+
+        return result;
       });
 
       // Endpoint pour une formation individuelle
       this.get("/formations/:id", (schema, request) => {
-        const id = request.params.id;
-        const formations = [
-          ...[
+        const formations = 
             {
               id: "1",
               photoURL: "/images/formations/1.jpg",
@@ -125,7 +154,7 @@ export function makeServer({ environment = "development" } = {}) {
               type: "En ligne",
               inscrits: 120,
               dateDebut: "2024-07-01",
-              droitInscription: 150,
+              droitInscription: 150000,
               niveau: "Avancé",
               details: `
 ## Objectifs de la formation
@@ -162,11 +191,10 @@ Développeurs ayant déjà des bases en React souhaitant passer à un niveau ava
   "/images/formations/1.jpg",
   "/images/formations/2.jpg"
 ],
-            },
+            }
             // autres objets similaires...
-          ],
-        ];
-        return formations.find((f) => f.id === id) || {};
+        
+        return formations;
       });
     },
   });
